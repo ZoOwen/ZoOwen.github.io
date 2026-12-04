@@ -364,7 +364,13 @@ class Villager {
   }
 
   pose(dt, t, mode) {
-    const { legs, arms, body } = this.p;
+    const { legs, arms, body, skirt } = this.p;
+    if (skirt) {
+      // sitting: the sarung folds forward with the thighs (slightly flattened so it reads as a lap)
+      const sitting = mode === 'sit';
+      skirt.rotation.x = sitting ? -1.45 : 0;
+      skirt.scale.set(1, 1, sitting ? 0.8 : 1);
+    }
     if (mode === 'sit') {
       legs[0].rotation.x = legs[1].rotation.x = -1.45;
       body.rotation.x = 0;

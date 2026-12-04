@@ -45,9 +45,14 @@ export function buildPerson(opts = {}) {
     legs.push(hip);
   }
   part(new THREE.CylinderGeometry(0.2, 0.21, 0.12, 12), o.bottom.color, 0, 0.66, 0);
+  // sarung hangs from a pivot at hip height so it can fold forward over the lap when sitting
+  let skirt = null;
   if (o.bottom.type === 'sarung') {
-    part(new THREE.CylinderGeometry(0.22, 0.27, 0.56, 12), o.bottom.color, 0, 0.36, 0);
-    part(new THREE.CylinderGeometry(0.225, 0.225, 0.05, 12), '#f2e6c8', 0, 0.55, 0); // pattern band
+    skirt = new THREE.Group();
+    skirt.position.y = 0.62;
+    body.add(skirt);
+    part(new THREE.CylinderGeometry(0.22, 0.27, 0.56, 12), o.bottom.color, 0, -0.26, 0, skirt);
+    part(new THREE.CylinderGeometry(0.225, 0.225, 0.05, 12), '#f2e6c8', 0, -0.07, 0, skirt); // pattern band
   }
 
   part(new THREE.CylinderGeometry(0.19, 0.21, 0.42, 12), o.shirt, 0, 0.92, 0);
@@ -115,7 +120,7 @@ export function buildPerson(opts = {}) {
   blob.position.y = 0.045 / o.scale;
   root.add(blob);
 
-  return { root, body, legs, arms, head, blob, scale: o.scale };
+  return { root, body, legs, arms, head, blob, skirt, scale: o.scale };
 }
 
 /** Walk / idle animation shared by the player and NPCs. */

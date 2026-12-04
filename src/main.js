@@ -67,7 +67,7 @@ tod.onChange((key) => {
 tod.set(presetForHour(new Date().getHours() + new Date().getMinutes() / 60), true);
 const player = new Player(scene, new THREE.Vector3(0, 0, 50));
 const villagers = createVillagers(scene, world, BOUNDS);
-if (import.meta.env.DEV) window.__game = { player, cam: null };
+if (import.meta.env.DEV) window.__game = { player, cam: null, villagers };
 
 // station markers + labels
 const markerMat = toon('#f2b33d', { emissive: '#7a4a00', emissiveIntensity: 0.4 });

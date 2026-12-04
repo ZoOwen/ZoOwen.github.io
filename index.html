@@ -1,217 +1,57 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="id">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Raif Fahmi – Software Engineer</title>
-<meta name="description" content="Portfolio Raif Fahmi, Software Engineer. Aplikasi web full-stack, Web3, dan AI automation.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
-<style>
-:root { --bg:#fff; --ink:#111113; --muted:#62646c; --line:#e8e8ec; --accent:#3a2bff; --display:"Bricolage Grotesque", "DM Sans", system-ui, sans-serif; }
-* { box-sizing:border-box; }
-html { scroll-behavior:smooth; }
-body { margin:0; background:var(--bg); color:var(--ink); font:400 17px/1.65 "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif; }
-a { color:inherit; }
-a:focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
-.wrap { max-width:1120px; margin:0 auto; padding:0 28px; }
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>Sore di Kampung · Portofolio</title>
+    <meta name="description" content="Portofolio interaktif: jelajahi kampung kecil di sore hari." />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <canvas id="scene"></canvas>
+    <div id="labels"></div>
 
-/* Hero */
-header { padding:120px 0 72px; }
-h1 { margin:0; font:800 clamp(3.4rem, 11vw, 9rem)/.9 var(--display); letter-spacing:-.045em; }
-.lead { margin:32px 0 0; max-width:560px; font-size:1.25rem; line-height:1.5; color:var(--muted); }
-.links { margin-top:32px; display:flex; flex-wrap:wrap; gap:12px 26px; align-items:center; }
-.links a { font-weight:500; text-decoration:underline; text-underline-offset:5px; text-decoration-thickness:1px; }
-.links a:hover { color:var(--accent); }
-.links .mail { background:var(--ink); color:#fff; text-decoration:none; padding:11px 22px; border-radius:999px; }
-.links .mail:hover { background:var(--accent); color:#fff; }
+    <header class="hud-top">
+      <div class="brand">
+        <strong id="brand-name"></strong>
+        <span id="brand-role"></span>
+      </div>
+      <nav class="menu" id="menu" aria-label="Bagian portofolio"></nav>
+    </header>
 
-/* Sections */
-section { padding:56px 0; }
-h2 { margin:0 0 36px; font:700 clamp(1.8rem, 4vw, 2.6rem)/1.1 var(--display); letter-spacing:-.03em; }
-.about { max-width:640px; font-size:1.2rem; line-height:1.6; margin:0; }
-
-/* Project gallery */
-.gallery { display:grid; grid-template-columns:repeat(3, 1fr); gap:22px; }
-.proj { display:flex; flex-direction:column; }
-.stage { border-radius:14px; padding:22px 22px 0; overflow:hidden; background:var(--tint); }
-.frame { background:#fff; border-radius:10px 10px 0 0; box-shadow:0 18px 50px rgba(17,17,19,.18); overflow:hidden; transition:transform .35s ease; }
-.proj:hover .frame { transform:translateY(-8px); }
-.bar { display:flex; align-items:center; gap:6px; padding:9px 12px; background:#f3f3f5; border-bottom:1px solid var(--line); }
-.bar i { width:9px; height:9px; border-radius:50%; background:#d4d5da; }
-.bar span { margin-left:10px; flex:1; background:#fff; border-radius:5px; padding:1px 10px; font-size:.75rem; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-.shot { aspect-ratio:16/10; background:#f6f6f8; display:flex; align-items:center; justify-content:center; font-size:.85rem; color:var(--muted); }
-.shot img { width:100%; height:100%; object-fit:cover; object-position:top; display:block; }
-.info { padding:16px 2px 0; display:flex; flex-direction:column; flex:1; }
-.info h3 { margin:0; font:700 1.2rem/1.25 var(--display); letter-spacing:-.02em; }
-.info p { margin:8px 0 0; color:var(--muted); font-size:.93rem; line-height:1.55; }
-.tech { margin:10px 0 0; font-size:.82rem; color:var(--ink); }
-.acts { margin-top:auto; padding-top:16px; display:flex; gap:8px; flex-wrap:wrap; }
-.btn { text-decoration:none; font-weight:500; font-size:.88rem; padding:7px 16px; border-radius:999px; border:1.5px solid var(--ink); transition:background .2s, color .2s, border-color .2s; }
-.btn:hover { background:var(--ink); color:#fff; }
-.btn.solid { background:var(--accent); border-color:var(--accent); color:#fff; }
-.btn.solid:hover { background:var(--ink); border-color:var(--ink); }
-
-/* Skills */
-.skills { display:grid; grid-template-columns:repeat(2, 1fr); gap:0 48px; margin:0; }
-.skills div { display:grid; grid-template-columns:120px 1fr; gap:16px; padding:16px 0; border-top:1px solid var(--line); }
-.skills dt { font-weight:500; }
-.skills dd { margin:0; color:var(--muted); }
-
-/* Contact */
-.contact a { font:800 clamp(1.8rem, 6vw, 4.2rem)/1.05 var(--display); letter-spacing:-.04em; text-decoration:none; border-bottom:4px solid var(--accent); word-break:break-word; }
-.contact a:hover { color:var(--accent); }
-footer { padding:48px 0 56px; color:var(--muted); font-size:.9rem; }
-
-@media (max-width:820px) {
-  header { padding:72px 0 48px; }
-  .gallery { grid-template-columns:1fr; }
-      .stage,   .skills { grid-template-columns:1fr; }
-}
-@media (max-width:560px) { .gallery { grid-template-columns:1fr; } }
-@media (prefers-reduced-motion:reduce) { .frame { transition:none; } .proj:hover .frame { transform:none; } }
-</style>
-</head>
-<body>
-
-<header>
-  <div class="wrap">
-    <h1>Raif<br>Fahmi</h1>
-    <p class="lead">Software Engineer lulusan UNIKOM di Bandung. Membangun aplikasi web full-stack, dari backend sampai tampilan.</p>
-    <div class="links">
-      <a class="mail" href="mailto:rraiffahmi@gmail.com">rraiffahmi@gmail.com</a>
-      <a href="https://github.com/ZoOwen" target="_blank" rel="noopener">GitHub</a>
-      <a href="https://www.linkedin.com/in/raif-fahmi-857239196" target="_blank" rel="noopener">LinkedIn</a>
-      <a href="https://raif-my-blog.vercel.app/blog" target="_blank" rel="noopener">Blog</a>
+    <div id="prompt" class="prompt" hidden>
+      <button type="button" id="prompt-btn"><kbd>E</kbd> <span id="prompt-text"></span></button>
     </div>
-  </div>
-</header>
 
-<main class="wrap">
+    <p class="controls-hint" id="controls-hint">
+      <span class="desktop-only"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> jalan · <kbd>Shift</kbd> lari · drag untuk memutar kamera</span>
+      <span class="touch-only">Joystick kiri untuk jalan · geser layar untuk memutar kamera</span>
+    </p>
 
-  <section id="about">
-    <h2>Tentang</h2>
-    <p class="about">Saya Raif, lulusan S1 Teknik Informatika UNIKOM. Saya terbiasa mengerjakan aplikasi dari backend sampai frontend, dan sedang mendalami Web3 serta AI automation.</p>
-  </section>
+    <div id="time-picker" class="time-picker" role="group" aria-label="Waktu"></div>
 
-  <section id="skills">
-    <h2>Skill</h2>
-    <dl class="skills">
-      <div><dt>Backend</dt><dd>Go, Node.js, Express, PHP, Laravel</dd></div>
-      <div><dt>Frontend</dt><dd>JavaScript, TypeScript, React, Next.js, Astro, Tailwind CSS, Three.js</dd></div>
-      <div><dt>Database</dt><dd>PostgreSQL, MySQL, MongoDB, Redis</dd></div>
-      <div><dt>Tools</dt><dd>Git, Docker, Vercel, Postman, Linux</dd></div>
-    </dl>
-  </section>
+    <div id="joystick" class="joystick" hidden><div class="knob"></div></div>
 
-  <section id="projects">
-    <h2>Proyek</h2>
-    <div class="gallery">
-
-      <!-- Screenshot: simpan di folder img/ sesuai nama di src. Kalau belum ada, dipakai screenshot otomatis (data-shot) jika tersedia. -->
-      <article class="proj" style="--tint:#e9e8ff">
-        <div class="stage"><div class="frame">
-          <div class="bar"><i></i><i></i><i></i><span>itssaturdate.my.id</span></div>
-          <div class="shot"><img src="img/itssaturdate.png" data-shot="https://itssaturdate.my.id/" alt="Tampilan website It's Saturdate" loading="lazy"></div>
-        </div></div>
-        <div class="info">
-          <h3>It's Saturdate</h3>
-          <p>Website 3D interaktif untuk penyewaan alat piknik. Pelanggan menjelajahi paket dalam scene 3D lalu memesan lewat WhatsApp. Skripsi S1, beta testing 94,67% (Sangat Layak).</p>
-          <p class="tech">Next.js, React Three Fiber, Three.js, Tailwind CSS</p>
-          <div class="acts">
-            <a class="btn solid" href="https://itssaturdate.my.id/" target="_blank" rel="noopener">View Demo</a>
-            <!-- <a class="btn" href="URL_REPO" target="_blank" rel="noopener">View Repo</a> -->
-          </div>
-        </div>
-      </article>
-
-      <article class="proj" style="--tint:#e4f4ee">
-        <div class="stage"><div class="frame">
-          <div class="bar"><i></i><i></i><i></i><span>DailyQuest</span></div>
-          <div class="shot"><img src="img/dailyquest.png" alt="Tampilan website DailyQuest" loading="lazy"></div>
-        </div></div>
-        <div class="info">
-          <h3>DailyQuest</h3>
-          <p>Aplikasi full-stack untuk pemberi kerja dan pencari kerja.</p>
-          <p class="tech">Next.js, TypeScript, Node.js, Tailwind CSS</p>
-          <div class="acts">
-            <!-- <a class="btn solid" href="URL_DEMO" target="_blank" rel="noopener">View Demo</a> -->
-            <a class="btn" href="https://github.com/ZoOwen/dailyquest-client" target="_blank" rel="noopener">View Repo</a>
-          </div>
-        </div>
-      </article>
-
-      <article class="proj" style="--tint:#fdeedd">
-        <div class="stage"><div class="frame">
-          <div class="bar"><i></i><i></i><i></i><span>Churn Analytics Dashboard</span></div>
-          <div class="shot"><img src="img/churn-dashboard.png" alt="Tampilan Churn Analytics Dashboard" loading="lazy"></div>
-        </div></div>
-        <div class="info">
-          <h3>Churn Analytics Dashboard</h3>
-          <p>Dashboard analitik customer churn untuk industri telekomunikasi, dengan visualisasi data interaktif.</p>
-          <p class="tech">Laravel, PHP, Blade, MySQL</p>
-          <div class="acts">
-            <a class="btn" href="https://github.com/ZoOwen/churn-dashboard-project-sains-data" target="_blank" rel="noopener">View Repo</a>
-          </div>
-        </div>
-      </article>
-
-      <article class="proj" style="--tint:#e3f0fb">
-        <div class="stage"><div class="frame">
-          <div class="bar"><i></i><i></i><i></i><span>Resep Kita</span></div>
-          <div class="shot"><img src="img/resep-kita.png" alt="Tampilan website Resep Kita" loading="lazy"></div>
-        </div></div>
-        <div class="info">
-          <h3>Resep Kita</h3>
-          <p>Platform berbagi resep dengan backend Laravel dan frontend Astro, lengkap dengan CRUD dan REST API.</p>
-          <p class="tech">Laravel, Astro, TypeScript, SCSS</p>
-          <div class="acts">
-            <a class="btn" href="https://github.com/ZoOwen/resep-kita" target="_blank" rel="noopener">View Repo</a>
-          </div>
-        </div>
-      </article>
-
-      <article class="proj" style="--tint:#fbe7ee">
-        <div class="stage"><div class="frame">
-          <div class="bar"><i></i><i></i><i></i><span>raif-my-blog.vercel.app</span></div>
-          <div class="shot"><img src="img/blog.png" data-shot="https://raif-my-blog.vercel.app/blog" alt="Tampilan MERN Blog Platform" loading="lazy"></div>
-        </div></div>
-        <div class="info">
-          <h3>MERN Blog Platform</h3>
-          <p>CMS blog dengan API Express + MongoDB, panel admin React, dan frontend publik Next.js.</p>
-          <p class="tech">MongoDB, Express, React, Next.js, JWT</p>
-          <div class="acts">
-            <a class="btn solid" href="https://raif-my-blog.vercel.app/blog" target="_blank" rel="noopener">View Demo</a>
-            <a class="btn" href="https://github.com/ZoOwen" target="_blank" rel="noopener">View Repo</a>
-          </div>
-        </div>
-      </article>
-
+    <div id="panel" class="panel" hidden role="dialog" aria-modal="true" aria-labelledby="panel-title">
+      <div class="panel-card">
+        <button type="button" class="panel-close" id="panel-close" aria-label="Tutup">✕</button>
+        <p class="panel-place" id="panel-place"></p>
+        <h2 id="panel-title"></h2>
+        <div id="panel-body"></div>
+      </div>
     </div>
-  </section>
 
-  <section class="contact" id="contact">
-    <h2>Kontak</h2>
-    <a href="mailto:rraiffahmi@gmail.com">rraiffahmi@gmail.com</a>
-  </section>
+    <div id="intro" class="intro">
+      <div class="intro-card">
+        <p class="intro-kicker">Sore di Kampung</p>
+        <h1 id="intro-name"></h1>
+        <p id="intro-role" class="intro-role"></p>
+        <p id="intro-tagline"></p>
+        <button type="button" id="start" disabled>Menyiapkan kampung…</button>
+        <p class="intro-small">Datangi pos ronda, warung, lapangan, dan kotak pos untuk melihat isi portofolio, atau pakai menu di kanan atas.</p>
+      </div>
+    </div>
 
-</main>
-
-<footer><div class="wrap">Raif Fahmi, 2026</div></footer>
-
-<script>
-document.querySelectorAll('.shot img').forEach(function (img) {
-  img.addEventListener('error', function onErr() {
-    var live = img.dataset.shot;
-    if (live && !img.dataset.tried) {
-      img.dataset.tried = '1';
-      img.src = 'https://image.thum.io/get/wait/10/width/1200/crop/750/' + live;
-    } else {
-      img.removeEventListener('error', onErr);
-      img.parentNode.textContent = 'Screenshot belum ditambahkan';
-    }
-  });
-});
-</script>
-</body>
+    <script type="module" src="/src/main.js"></script>
+  </body>
 </html>

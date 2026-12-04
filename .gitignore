@@ -1,0 +1,8 @@
+node_modules
+dist
+public/draco
+.claude/
+
+# Blender island test scene (local only, not used by the site)
+lowpoly_island*
+public/models/

@@ -20,6 +20,13 @@ export const sections = {
     place: 'Warung',
     items: [
       {
+        title: 'Rage Range',
+        year: '2026',
+        desc: 'Game tembak-tembakan first-person di browser buat lampiasin kesel: pasang foto di target, tembak pakai pistol, SMG, shotgun, atau sniper, lempar granat, dan teriak lewat tombol trash talk.',
+        tags: ['Game 3D', 'First-Person', 'HTML5', 'Browser'],
+        links: [{ label: 'Main di itch.io', href: 'https://szene.itch.io/rage-range' }],
+      },
+      {
         title: "It's Saturdate",
         year: '',
         desc: 'Website 3D interaktif untuk penyewaan alat piknik. Pelanggan menjelajahi paket dalam scene 3D lalu memesan lewat WhatsApp. Skripsi S1, beta testing 94,67% (Sangat Layak).',
